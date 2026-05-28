@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$NIETZSCHE | The Death of the Zoo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'brutal': ['Anton', 'sans-serif'],
+                        'mono': ['Space Mono', 'monospace'],
+                    },
+                    colors: {
+                        'void': '#050505',
+                        'blood': '#ff003c',
+                        'bone': '#e5e5e5',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: theme('colors.void');
+            color: theme('colors.bone');
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* Glitch Effect */
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: theme('colors.void');
+        }
+        .glitch-text::before {
+            left: 3px;
+            text-shadow: -2px 0 theme('colors.blood');
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -3px;
+            text-shadow: -2px 0 blue;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(11px, 9999px, 86px, 0); }
+            5% { clip: rect(61px, 9999px, 15px, 0); }
+            10% { clip: rect(10px, 9999px, 93px, 0); }
+            15% { clip: rect(98px, 9999px, 21px, 0); }
+            20% { clip: rect(13px, 9999px, 54px, 0); }
+            25% { clip: rect(45px, 9999px, 12px, 0); }
+            30% { clip: rect(2px, 9999px, 78px, 0); }
+            35% { clip: rect(55px, 9999px, 89px, 0); }
+            40% { clip: rect(33px, 9999px, 4px, 0); }
+            45% { clip: rect(88px, 9999px, 32px, 0); }
+            50% { clip: rect(15px, 9999px, 64px, 0); }
+            55% { clip: rect(76px, 9999px, 22px, 0); }
+            60% { clip: rect(4px, 9999px, 99px, 0); }
+            65% { clip: rect(92px, 9999px, 11px, 0); }
+            70% { clip: rect(21px, 9999px, 55px, 0); }
+            75% { clip: rect(66px, 9999px, 33px, 0); }
+            80% { clip: rect(9px, 9999px, 88px, 0); }
+            85% { clip: rect(44px, 9999px, 7px, 0); }
+            90% { clip: rect(81px, 9999px, 45px, 0); }
+            95% { clip: rect(12px, 9999px, 96px, 0); }
+            100% { clip: rect(59px, 9999px, 24px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            5% { clip: rect(52px, 9999px, 74px, 0); }
+            10% { clip: rect(79px, 9999px, 85px, 0); }
+            15% { clip: rect(75px, 9999px, 5px, 0); }
+            20% { clip: rect(67px, 9999px, 61px, 0); }
+            25% { clip: rect(14px, 9999px, 79px, 0); }
+            30% { clip: rect(1px, 9999px, 66px, 0); }
+            35% { clip: rect(86px, 9999px, 30px, 0); }
+            40% { clip: rect(23px, 9999px, 98px, 0); }
+            45% { clip: rect(85px, 9999px, 72px, 0); }
+            50% { clip: rect(71px, 9999px, 75px, 0); }
+            55% { clip: rect(2px, 9999px, 48px, 0); }
+            60% { clip: rect(30px, 9999px, 16px, 0); }
+            65% { clip: rect(59px, 9999px, 50px, 0); }
+            70% { clip: rect(41px, 9999px, 62px, 0); }
+            75% { clip: rect(2px, 9999px, 82px, 0); }
+            80% { clip: rect(47px, 9999px, 73px, 0); }
+            85% { clip: rect(3px, 9999px, 27px, 0); }
+            90% { clip: rect(26px, 9999px, 55px, 0); }
+            95% { clip: rect(42px, 9999px, 97px, 0); }
+            100% { clip: rect(38px, 9999px, 49px, 0); }
+        }
+
+        /* Tremble / Will to Power Shake */
+        .hover-tremble:hover {
+            animation: tremble 0.1s infinite;
+            background-color: theme('colors.blood');
+            color: theme('colors.void');
+            border-color: theme('colors.bone');
+        }
+        @keyframes tremble {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        /* Marquee */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100vw;
+            border-top: 4px solid theme('colors.blood');
+            border-bottom: 4px solid theme('colors.blood');
+            background: theme('colors.void');
+            padding: 0.5rem 0;
+            position: relative;
+            z-index: 50;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* CRT Flicker Overlay */
+        .crt-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(255,255,255,0.02);
+            pointer-events: none;
+            z-index: 9999;
+            animation: crt 0.15s infinite;
+        }
+        @keyframes crt {
+            0% { opacity: 0.9; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Brutal Borders */
+        .brutal-border {
+            border: 6px solid theme('colors.bone');
+            box-shadow: 10px 10px 0px theme('colors.blood');
+            transition: all 0.1s;
+        }
+        .brutal-border:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 15px 15px 0px theme('colors.blood');
+        }
+
+        .brutal-panel {
+            background: repeating-linear-gradient(
+                45deg,
+                #0a0a0a,
+                #0a0a0a 10px,
+                #111 10px,
+                #111 20px
+            );
+        }
+
+        img {
+            filter: grayscale(100%) contrast(150%);
+            transition: filter 0.3s;
+        }
+        img:hover {
+            filter: grayscale(0%) contrast(200%) hue-rotate(340deg);
+        }
+        
+        /* Message Box */
+        #msg-box {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: theme('colors.blood');
+            color: theme('colors.void');
+            padding: 1rem 2rem;
+            font-family: 'Space Mono', monospace;
+            font-weight: bold;
+            z-index: 10000;
+            border: 4px solid theme('colors.bone');
+            box-shadow: 5px 5px 0px theme('colors.bone');
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+    </style>
+</head>
+<body class="font-mono text-bone antialiased selection:bg-blood selection:text-void">
+    <div class="crt-overlay"></div>
+    <div id="msg-box">COPIED THE SACRED RUNES</div>
+
+    <div class="marquee-container font-brutal text-3xl tracking-widest text-blood uppercase">
+        <div class="marquee-content">
+            GOD IS DEAD • SO IS YOUR DOG COIN • THE ZOO META IS OVER • EMBRACE THE UBERMENSCH • SMASH THE PAPER HANDS • JEETS WILL BE PULVERIZED • 
+            GOD IS DEAD • SO IS YOUR DOG COIN • THE ZOO META IS OVER • EMBRACE THE UBERMENSCH • SMASH THE PAPER HANDS • JEETS WILL BE PULVERIZED • 
+        </div>
+    </div>
+
+    <nav class="fixed top-12 left-0 w-full p-4 flex justify-between items-center z-50 mix-blend-difference">
+        <!-- IMAGE COMMENT: A high-contrast, brutalist profile shot of Friedrich Nietzsche's face/mustache with glowing red eyes. -->
+        <img src="images/pfp.png" alt="Nietzsche PFP" class="w-16 h-16 border-2 border-bone rounded-full object-cover" onerror="this.src='https://placehold.co/100x100/ff003c/050505?text=N'">
+        <a href="https://x.com" target="_blank" class="font-brutal text-2xl hover:text-blood hover:scale-125 transition-transform duration-200 uppercase">[ X / TWITTER ]</a>
+    </nav>
+
+    <section class="relative min-h-screen flex flex-col items-center justify-center pt-20 px-4 overflow-hidden" id="hero">
+        
+        <div class="absolute inset-0 z-0 opacity-40 parallax-bg" data-speed="0.2">
+            <!-- IMAGE COMMENT: A cinematic, imposing hero image of Nietzsche looking down at a chaotic, burning zoo filled with crying cartoon dogs, cats, and frogs. -->
+            <img src="images/img1.png" alt="Burning Zoo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/1920x1080/050505/333333?text=BURNING+ZOO+BACKGROUND'">
+        </div>
+
+        <div class="z-10 text-center flex flex-col items-center gap-6">
+            <h1 class="font-brutal text-7xl md:text-9xl tracking-tighter uppercase leading-none glitch-text" data-text="$NIETZSCHE">
+                $NIETZSCHE
+            </h1>
+            <p class="text-xl md:text-3xl max-w-3xl bg-void p-2 border-l-4 border-blood">
+                You are not a dog. You are not a frog. You are an Übermensch.<br>
+                <span class="text-blood font-bold uppercase">Stop trading like a degenerate primate.</span>
+            </p>
+            
+            <a href="https://pump.fun" target="_blank" class="mt-8 px-12 py-6 font-brutal text-5xl uppercase border-4 border-blood text-blood hover-tremble transition-colors cursor-crosshair">
+                ASCEND NOW (BUY ON PUMP.FUN)
+            </a>
+        </div>
+    </section>
+
+    <section class="py-12 bg-blood text-void border-y-8 border-bone relative z-20">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+            <h2 class="font-brutal text-4xl uppercase">The Sacred Runes (CA):</h2>
+            <div class="flex-1 flex w-full">
+                <input type="text" id="ca-input" readonly value="ELSJYCuLp5j9sbxgNhRAtb6xQShfYky15XKuVcrRpump" class="w-full bg-void text-bone font-mono text-xl p-4 border-4 border-void focus:outline-none selection:bg-blood cursor-text">
+                <button onclick="copyCA()" class="bg-void text-blood font-brutal text-2xl px-8 border-y-4 border-r-4 border-void hover:bg-bone hover:text-void transition-colors uppercase">
+                    COPY
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-4 relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="reveal brutal-panel p-8 brutal-border">
+                <h2 class="font-brutal text-6xl text-blood mb-8 uppercase glitch-text" data-text="THE DEATH OF THE ZOO">THE DEATH OF THE ZOO</h2>
+                <div class="space-y-6 text-lg">
+                    <p>You stared into the trenches, and the trenches stared back. What did you see? A zoo. A pathetic menagerie of canine derivatives, feline hats, and avian excrement.</p>
+                    <p>You bought a dog coin because a herd of lesser men told you to. You are trapped in the slave morality of the Solana chain, worshipping false idols with misspelled names.</p>
+                    <p class="font-bold text-blood text-2xl border-l-4 border-blood pl-4">
+                        "He who fights with shitcoins should look to it that he himself does not become a shitcoin."
+                    </p>
+                    <p>$NIETZSCHE is the sledgehammer. We are here to smash the zoo. The era of petting zoo liquidity is over. Jeets are a disease, and paper-handing is a symptom of terminal weakness. Only the philosophically robust will survive the next candle.</p>
+                </div>
+            </div>
+            <div class="reveal parallax-bg" data-speed="-0.1">
+                <!-- IMAGE COMMENT: A classical, marble statue representing the "Will to Power", but the statue is holding a sledgehammer poised to smash a green and red candlestick chart. -->
+                <img src="images/img2.png" alt="Will to Power Statue" class="w-full h-auto brutal-border" onerror="this.src='https://placehold.co/800x1000/111/ff003c?text=STATUE+SMASHING+CHART'">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-bone text-void px-4 border-y-8 border-blood">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-brutal text-7xl mb-16 text-center uppercase tracking-tight">The Path to the Übermensch</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="reveal border-4 border-void p-6 hover:bg-void hover:text-bone transition-colors group">
+                    <h3 class="font-brutal text-8xl text-blood opacity-50 group-hover:opacity-100 transition-opacity">I</h3>
+                    <h4 class="font-brutal text-3xl mt-4 mb-2 uppercase">Construct the Vessel</h4>
+                    <p class="font-mono text-sm">Download Phantom Wallet. If you cannot complete this basic task, remain a slave to fiat.</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="reveal border-4 border-void p-6 hover:bg-void hover:text-bone transition-colors group" style="transition-delay: 100ms;">
+                    <h3 class="font-brutal text-8xl text-blood opacity-50 group-hover:opacity-100 transition-opacity">II</h3>
+                    <h4 class="font-brutal text-3xl mt-4 mb-2 uppercase">Acquire Lifeblood</h4>
+                    <p class="font-mono text-sm">Fund your vessel with SOL. This is the raw metaphysical fuel required for your ascension.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="reveal border-4 border-void p-6 hover:bg-void hover:text-bone transition-colors group" style="transition-delay: 200ms;">
+                    <h3 class="font-brutal text-8xl text-blood opacity-50 group-hover:opacity-100 transition-opacity">III</h3>
+                    <h4 class="font-brutal text-3xl mt-4 mb-2 uppercase">Face the Abyss</h4>
+                    <p class="font-mono text-sm">Navigate to Pump.fun. Ignore the barking dogs and degenerate frogs on the homepage. Keep your eyes on the void.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="reveal border-4 border-void p-6 hover:bg-void hover:text-bone transition-colors group" style="transition-delay: 300ms;">
+                    <h3 class="font-brutal text-8xl text-blood opacity-50 group-hover:opacity-100 transition-opacity">IV</h3>
+                    <h4 class="font-brutal text-3xl mt-4 mb-2 uppercase">Seize Destiny</h4>
+                    <p class="font-mono text-sm">Swap your weak, unopinionated SOL for $NIETZSCHE. Pulverize the sell button. HODL until eternity.</p>
+                </div>
+            </div>
+
+            <div class="mt-16 flex justify-center reveal">
+                <!-- IMAGE COMMENT: A gritty, cyberpunk-style representation of a digital hardware wallet radiating an intense, holy red light. -->
+                <img src="images/img3.png" alt="Holy Wallet" class="w-full max-w-2xl brutal-border" onerror="this.src='https://placehold.co/800x400/ff003c/050505?text=GLOWING+WALLET+ARTIFACT'">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-4 relative">
+        <div class="max-w-6xl mx-auto flex flex-col items-center">
+            <h2 class="font-brutal text-6xl md:text-8xl mb-12 text-center uppercase glitch-text" data-text="GAZE INTO THE CANDLES">GAZE INTO THE CANDLES</h2>
+            <p class="mb-8 text-xl text-center max-w-2xl">"That which does not liquidate me, makes me stronger." Watch the Jeets get evaporated in real-time.</p>
+            
+            <div class="w-full aspect-video brutal-border relative bg-void">
+                <iframe 
+                    class="absolute top-0 left-0 w-full h-full"
+                    src="https://dexscreener.com/solana/ELSJYCuLp5j9sbxgNhRAtb6xQShfYky15XKuVcrRpump?embed=1&theme=dark&info=0" 
+                    frameborder="0" 
+                    title="Dexscreener Chart">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-blood text-void py-20 border-t-8 border-bone relative overflow-hidden">
+        <div class="absolute right-0 bottom-0 opacity-20 pointer-events-none translate-x-1/4 translate-y-1/4">
+             <!-- IMAGE COMMENT: A massive, rusty guillotine, but instead of a blade, it's a giant red Solana logo falling down on a pile of terrified animal-themed coins. -->
+             <img src="images/img4.png" alt="Guillotine" class="w-96 h-96 object-contain" onerror="this.src='https://placehold.co/400x400/050505/ff003c?text=GUILLOTINE'">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center z-10 relative">
+            <h2 class="font-brutal text-8xl md:text-[10rem] leading-none mb-8 uppercase text-center tracking-tighter">
+                JOIN THE<br>UBERMENSCH
+            </h2>
+            
+            <a href="https://x.com" target="_blank" class="text-4xl font-brutal border-4 border-void px-12 py-4 hover:bg-void hover:text-blood transition-colors uppercase hover-tremble mb-12">
+                FOLLOW ON X
+            </a>
+
+            <p class="font-mono text-sm max-w-xl text-center font-bold">
+                DISCLAIMER: $NIETZSCHE is a memecoin with no intrinsic value. It is a philosophical statement wrapped in an SPL token. If you lose all your money, it is a reflection of your own weak Will to Power. Do not cry to us.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Custom message box logic (No alerts)
+        function showMessage(msg) {
+            const box = document.getElementById('msg-box');
+            box.innerText = msg;
+            box.style.display = 'block';
+            setTimeout(() => {
+                box.style.display = 'none';
+            }, 3000);
+        }
+
+        // Copy Contract Address Logic
+        function copyCA() {
+            const caInput = document.getElementById('ca-input');
+            const textToCopy = caInput.value;
+
+            // Try modern clipboard API first
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    showMessage("SACRED RUNES COPIED TO CLIPBOARD.");
+                }).catch(err => {
+                    fallbackCopy(caInput);
+                });
+            } else {
+                // Fallback for iFrames or older browsers
+                fallbackCopy(caInput);
+            }
+        }
+
+        function fallbackCopy(inputElement) {
+            inputElement.select();
+            inputElement.setSelectionRange(0, 99999); // For mobile devices
+            try {
+                document.execCommand('copy');
+                showMessage("SACRED RUNES COPIED TO CLIPBOARD.");
+            } catch (err) {
+                showMessage("ERROR: YOUR WILL IS TOO WEAK TO COPY.");
+            }
+            // Deselect
+            window.getSelection().removeAllRanges();
+        }
+
+        // Scroll Reveal Animation Observer
+        document.addEventListener("DOMContentLoaded", () => {
+            const reveals = document.querySelectorAll(".reveal");
+
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        observer.unobserve(entry.target); // Only animate once
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
+            });
+        });
+
+        // Brutal Parallax Effect on Mouse Move
+        document.addEventListener("mousemove", (e) => {
+            const parallaxElements = document.querySelectorAll(".parallax-bg");
+            const x = (e.clientX / window.innerWidth - 0.5) * 2;
+            const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+            parallaxElements.forEach(el => {
+                const speed = parseFloat(el.getAttribute('data-speed')) || 0.1;
+                const xOffset = x * speed * 50;
+                const yOffset = y * speed * 50;
+                
+                el.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            });
+        });
+
+        // Random Glitch Trigger for extra chaos
+        setInterval(() => {
+            const glitchText = document.querySelector('.glitch-text');
+            if(glitchText && Math.random() > 0.7) {
+                glitchText.style.transform = `translate(${Math.random() * 10 - 5}px, ${Math.random() * 10 - 5}px) skew(${Math.random() * 10 - 5}deg)`;
+                setTimeout(() => {
+                    glitchText.style.transform = 'none';
+                }, 150);
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
