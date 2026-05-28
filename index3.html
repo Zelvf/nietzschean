@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$NIETZSCHE | The Death of the Zoo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: {
+                            100: '#f9f6f0',
+                            200: '#f4ecd8', // Main bg
+                            300: '#e8dabb',
+                            800: '#3a3324',
+                            900: '#1a1814', // Main text
+                        },
+                        blood: '#8b0000',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        mono: ['"Special Elite"', 'monospace'],
+                    },
+                    boxShadow: {
+                        'brutal': '8px 8px 0px 0px rgba(26, 24, 20, 1)',
+                        'brutal-hover': '12px 12px 0px 0px rgba(139, 0, 0, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* BASE & VINTAGE EFFECTS */
+        body {
+            background-color: #f4ecd8;
+            color: #1a1814;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Paper Grain Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.4;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Ink Stain / Vignette */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 49;
+            box-shadow: inset 0 0 150px rgba(0,0,0,0.3);
+        }
+
+        /* BRUTALIST BORDERS & COMPONENTS */
+        .brutal-border {
+            border: 4px solid #1a1814;
+        }
+        
+        .brutal-btn {
+            border: 3px solid #1a1814;
+            background-color: #f4ecd8;
+            color: #1a1814;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: all 0.1s ease;
+            box-shadow: 6px 6px 0px 0px #1a1814;
+            position: relative;
+        }
+        .brutal-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 2px 2px 0px 0px #1a1814;
+        }
+
+        /* ANIMATIONS */
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f4ecd8;
+        }
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 #8b0000;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 #1a1814;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 33px, 0); }
+            20% { clip: rect(81px, 9999px, 94px, 0); }
+            40% { clip: rect(4px, 9999px, 71px, 0); }
+            60% { clip: rect(69px, 9999px, 95px, 0); }
+            80% { clip: rect(48px, 9999px, 3px, 0); }
+            100% { clip: rect(2px, 9999px, 24px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(29px, 9999px, 81px, 0); }
+            20% { clip: rect(24px, 9999px, 59px, 0); }
+            40% { clip: rect(8px, 9999px, 7px, 0); }
+            60% { clip: rect(48px, 9999px, 29px, 0); }
+            80% { clip: rect(69px, 9999px, 86px, 0); }
+            100% { clip: rect(98px, 9999px, 12px, 0); }
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        .hover-shake:hover {
+            animation: shake 0.5s;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blinkCursor {
+            from, to { border-color: transparent }
+            50% { border-color: #1a1814; }
+        }
+
+        /* Scroll Reveals */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: #f4ecd8; border-left: 2px solid #1a1814; }
+        ::-webkit-scrollbar-thumb { background: #1a1814; }
+        ::-webkit-scrollbar-thumb:hover { background: #8b0000; }
+    </style>
+</head>
+<body class="font-mono text-parchment-900 selection:bg-blood selection:text-white">
+
+    <header class="relative min-h-screen flex flex-col items-center justify-center p-4 md:p-8 overflow-hidden border-b-8 border-parchment-900">
+        
+        <!-- Abstract background elements -->
+        <div class="absolute top-10 left-10 text-9xl opacity-5 font-serif font-bold rotate-12 select-none parallax" data-speed="-0.05">ÜBER</div>
+        <div class="absolute bottom-20 right-10 text-9xl opacity-5 font-serif font-bold -rotate-12 select-none parallax" data-speed="0.08">MENSCH</div>
+
+        <div class="z-10 max-w-6xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            
+            <div class="flex flex-col space-y-6 order-2 md:order-1">
+                <p class="text-blood font-bold tracking-widest uppercase border-b-2 border-blood w-max pb-1">Tractatus Logico-Cryptographicus</p>
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-9xl font-black leading-none uppercase tracking-tighter mix-blend-multiply">
+                    <span class="glitch-text" data-text="GOD IS DEAD.">GOD IS DEAD.</span><br>
+                    <span class="text-blood block mt-2">SO IS YOUR</span>
+                    <span class="block hover-shake">DOG COIN.</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl font-bold max-w-lg mt-4 border-l-4 border-parchment-900 pl-4 bg-parchment-300 p-2 shadow-brutal transform -rotate-1">
+                    The herd follows the Shiba. The masses bow to the Frog. The Übermensch buys $NIETZSCHE and transcends the zoo.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 mt-8">
+                    <a href="https://pump.fun" target="_blank" class="brutal-btn px-8 py-4 text-xl text-center hover:bg-blood hover:text-white hover:border-blood hover:shadow-brutal-hover">
+                        <i class="fa-solid fa-bolt mr-2"></i> Ascend on Pump.fun
+                    </a>
+                </div>
+
+                <!-- Contract Address Copier -->
+                <div class="mt-8 bg-white border-4 border-parchment-900 p-4 shadow-brutal transform rotate-1 max-w-md">
+                    <p class="text-sm font-bold mb-2 uppercase text-blood"><i class="fa-solid fa-scroll"></i> The Sacred Text (CA):</p>
+                    <div class="flex items-center justify-between bg-parchment-200 border-2 border-parchment-900 p-2 cursor-pointer hover:bg-parchment-300 transition-colors group" onclick="copyCA()">
+                        <code id="ca-text" class="text-sm sm:text-base break-all font-bold">ELSJYCuLp5j9sbxgNhRAtb6xQShfYky15XKuVcrRpump</code>
+                        <button class="ml-2 bg-parchment-900 text-parchment-100 px-3 py-1 group-hover:bg-blood transition-colors"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                    <p id="copy-msg" class="text-blood font-bold text-sm mt-2 opacity-0 transition-opacity">COPIED TO THE ETERNAL RECURRENCE</p>
+                </div>
+            </div>
+
+            <div class="order-1 md:order-2 flex justify-center parallax" data-speed="0.1">
+                <div class="relative w-64 h-64 md:w-96 md:h-96">
+                    <div class="absolute inset-0 border-8 border-parchment-900 transform rotate-6 bg-parchment-300 shadow-brutal"></div>
+                    <div class="absolute inset-0 border-8 border-parchment-900 transform -rotate-3 overflow-hidden bg-white">
+                        <!-- 
+                            HTML COMMENT FOR IMAGE GENERATION:
+                            File: images/pfp.png
+                            Concept: A high-contrast, vintage engraving or etching style portrait of Friedrich Nietzsche. 
+                            However, he is absurdly modernized for crypto: he might be wearing heavily tinted "laser eye" glasses, 
+                            a "WIF HAT" style beanie over his wild hair, or a gold chain with a massive Solana logo. 
+                            He must look incredibly angry and serious, contrasting with the silly accessories.
+                            Background should look like old parchment.
+                        -->
+                        <img src="images/pfp.png" alt="Nietzsche Crypto Master" class="w-full h-full object-cover grayscale contrast-125 mix-blend-multiply" onerror="this.src='https://placehold.co/600x600/f4ecd8/1a1814?text=IMAGE+MISSING:+PFP\n(SEE+HTML+COMMENT)'">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex flex-col items-center text-sm font-bold animate-bounce">
+            <span>SCROLL INTO THE ABYSS</span>
+            <i class="fa-solid fa-arrow-down mt-1"></i>
+        </div>
+    </header>
+
+    <section id="lore" class="py-20 md:py-32 px-4 md:px-8 border-b-8 border-parchment-900 bg-parchment-100 relative">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            
+            <div class="reveal">
+                <!-- 
+                    HTML COMMENT FOR IMAGE GENERATION:
+                    File: images/meme1.png
+                    Concept: A classical-style painting or vintage illustration (like Gustave Doré) showing a 
+                    muscular, heroic figure (representing Nietzsche/The Overman) standing victorious on a 
+                    battlefield. Instead of slain soldiers, the battlefield is littered with dead, cartoonish 
+                    crypto mascots: doges with Xs for eyes, sad Pepes, deflated penguins, and crushed cats. 
+                    The hero is holding a large philosophical tome in one hand and a Solana logo in the other.
+                    Style should be dramatic, dark, and pseudo-historical.
+                -->
+                <div class="border-8 border-parchment-900 p-2 bg-white shadow-brutal transform -rotate-2 hover:rotate-0 transition-transform duration-300">
+                    <img src="images/meme1.png" alt="Death of the Zoo" class="w-full h-auto filter grayscale sepia hover:grayscale-0 transition-all duration-500" onerror="this.src='https://placehold.co/800x600/f4ecd8/1a1814?text=IMAGE+MISSING:+MEME+1\n(DEATH+OF+THE+ZOO)'">
+                </div>
+            </div>
+
+            <div class="flex flex-col space-y-6 reveal">
+                <h2 class="font-serif text-4xl md:text-6xl font-black uppercase border-b-4 border-parchment-900 pb-2">I. The Death of the Zoo</h2>
+                
+                <div class="prose prose-lg text-parchment-900 font-mono leading-relaxed">
+                    <p class="first-letter:text-7xl first-letter:font-serif first-letter:font-black first-letter:float-left first-letter:mr-3 first-letter:text-blood">
+                        You stare into the abyss of the Raydium trenches, and the abyss stares back with a thousand poorly drawn frogs.
+                    </p>
+                    <p>
+                        Look at you, clutching your bags of <span class="bg-parchment-900 text-white px-1">INU</span>, <span class="bg-parchment-900 text-white px-1">PEPE</span>, and <span class="bg-parchment-900 text-white px-1">WIF</span>. You are trapped in a menagerie of mediocrity. A perpetual petting zoo of derivative garbage. You act not out of Will, but out of <em>herd mentality</em>.
+                    </p>
+                    <p class="text-xl font-bold border-l-4 border-blood pl-4 my-6">
+                        "He who fights with shitcoins might take care lest he thereby become a jeet. And if you gaze for long into DexScreener, DexScreener gazes also into you."
+                    </p>
+                    <p>
+                        The era of the animal is over. The bridge has collapsed. It is time for man to be surpassed. It is time for $NIETZSCHE.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tokenomics" class="py-20 md:py-32 px-4 md:px-8 border-b-8 border-parchment-900 relative overflow-hidden">
+        
+        <!-- Background decorative text -->
+        <div class="absolute top-0 left-0 w-full h-full flex flex-wrap opacity-5 overflow-hidden pointer-events-none" style="font-size: 10rem; line-height: 0.8; word-break: break-all;">
+            WILL TO POWER WILL TO POWER WILL TO POWER WILL TO POWER
+        </div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <h2 class="font-serif text-5xl md:text-7xl font-black text-center uppercase mb-16 glitch-text" data-text="THE WILL TO POWER">THE WILL TO POWER</h2>
+            <p class="text-center font-bold text-xl mb-12 uppercase tracking-widest bg-parchment-900 text-parchment-100 py-2 w-max mx-auto px-6 transform -rotate-1 shadow-brutal">Architecture of the Master</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <!-- Stat Cards -->
+                <div class="border-4 border-parchment-900 bg-parchment-100 p-6 shadow-brutal hover:-translate-y-2 transition-transform reveal">
+                    <h3 class="text-blood font-bold text-lg mb-2 uppercase border-b-2 border-blood inline-block">Total Supply</h3>
+                    <p class="font-serif text-4xl font-black">1,000,000,000</p>
+                    <p class="mt-2 opacity-70 italic">(Eternal and Unyielding)</p>
+                </div>
+
+                <div class="border-4 border-parchment-900 bg-white p-6 shadow-brutal hover:-translate-y-2 transition-transform reveal" style="transition-delay: 100ms;">
+                    <h3 class="text-blood font-bold text-lg mb-2 uppercase border-b-2 border-blood inline-block">Mint Authority</h3>
+                    <p class="font-serif text-4xl font-black">REVOKED</p>
+                    <p class="mt-2 opacity-70 italic">(The Master cannot be diluted by central bankers)</p>
+                </div>
+
+                <div class="border-4 border-parchment-900 bg-white p-6 shadow-brutal hover:-translate-y-2 transition-transform reveal" style="transition-delay: 200ms;">
+                    <h3 class="text-blood font-bold text-lg mb-2 uppercase border-b-2 border-blood inline-block">Liquidity Pool</h3>
+                    <p class="font-serif text-4xl font-black">BURNT</p>
+                    <p class="mt-2 opacity-70 italic">(The bridge back to the zoo is destroyed forever)</p>
+                </div>
+
+                <div class="border-4 border-parchment-900 bg-parchment-300 p-6 shadow-brutal transform rotate-1 hover:-translate-y-2 transition-transform reveal" style="transition-delay: 300ms;">
+                    <h3 class="text-blood font-bold text-lg mb-2 uppercase border-b-2 border-blood inline-block">The Abyss Tax</h3>
+                    <p class="font-serif text-4xl font-black">1%</p>
+                    <p class="mt-2 opacity-70 italic">(A tithe extracted from trades to fund the expansion of the Overman: Marketing & Domination)</p>
+                </div>
+            </div>
+
+            <div class="flex justify-center reveal">
+                <!-- 
+                    HTML COMMENT FOR IMAGE GENERATION:
+                    File: images/meme2.png
+                    Concept: A parody of the famous painting "Wanderer above the Sea of Fog" by Caspar David Friedrich. 
+                    However, the wanderer is looking out over a sea of red downward trend lines, rug-pulled charts, 
+                    and burning dog-themed coins. The wanderer (representing a $NIETZSCHE holder) stands 
+                    triumphant, unbothered by the chaos of the crypto market below him.
+                -->
+                <div class="border-8 border-parchment-900 p-4 bg-white shadow-brutal max-w-2xl w-full">
+                    <img src="images/meme2.png" alt="Wanderer above the Sea of Shitcoins" class="w-full h-auto filter sepia contrast-125" onerror="this.src='https://placehold.co/800x400/f4ecd8/1a1814?text=IMAGE+MISSING:+MEME+2\n(WANDERER+ABOVE+THE+DOGS)'">
+                    <p class="text-center mt-4 font-bold uppercase text-sm border-t-2 border-parchment-900 pt-2">Fig 1. The Overman observing the liquidations of the weak.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-to-buy" class="py-20 md:py-32 px-4 md:px-8 bg-parchment-900 text-parchment-100 border-b-8 border-blood relative">
+        <div class="max-w-5xl mx-auto relative z-10">
+            <h2 class="font-serif text-5xl md:text-7xl font-black uppercase mb-16 text-center text-white">
+                <span class="border-b-4 border-blood pb-2">The Path of the Overman</span>
+            </h2>
+
+            <div class="space-y-8">
+                <!-- Step 1 -->
+                <div class="flex flex-col md:flex-row gap-6 items-start border-2 border-parchment-300 p-6 bg-parchment-800 hover:bg-parchment-900 transition-colors reveal">
+                    <div class="font-serif text-6xl font-black text-blood w-16">I.</div>
+                    <div>
+                        <h3 class="text-2xl font-bold uppercase mb-2 text-white">Forge the Vessel (Wallet)</h3>
+                        <p class="text-parchment-300">Download Phantom or your preferred Solana receptacle. This is the chalice into which you shall pour your conviction. Do not lose your seed phrase, for there is no God to recover it for you.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex flex-col md:flex-row gap-6 items-start border-2 border-parchment-300 p-6 bg-parchment-800 hover:bg-parchment-900 transition-colors reveal transform md:translate-x-4">
+                    <div class="font-serif text-6xl font-black text-blood w-16">II.</div>
+                    <div>
+                        <h3 class="text-2xl font-bold uppercase mb-2 text-white">Acquire the Catalyst (SOL)</h3>
+                        <p class="text-parchment-300">Procure Solana from a centralized exchange. This is the raw energy, the fundamental force required to execute your Will in the digital realm.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex flex-col md:flex-row gap-6 items-start border-2 border-parchment-300 p-6 bg-parchment-800 hover:bg-parchment-900 transition-colors reveal transform md:translate-x-8">
+                    <div class="font-serif text-6xl font-black text-blood w-16">III.</div>
+                    <div>
+                        <h3 class="text-2xl font-bold uppercase mb-2 text-white">Enter the Arena (Pump.fun)</h3>
+                        <p class="text-parchment-300">Navigate to Pump.fun via the sacred link. Ignore the shrieking monkeys and barking dogs on the homepage. Keep your eyes fixed on the horizon.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex flex-col md:flex-row gap-6 items-start border-2 border-parchment-300 p-6 bg-parchment-800 hover:bg-parchment-900 transition-colors border-l-8 border-l-blood reveal transform md:translate-x-12">
+                    <div class="font-serif text-6xl font-black text-blood w-16">IV.</div>
+                    <div>
+                        <h3 class="text-2xl font-bold uppercase mb-2 text-white">The Transmutation (Swap)</h3>
+                        <p class="text-parchment-300">Exchange your SOL for $NIETZSCHE. Sign the transaction. In doing so, you have killed the old meta within yourself and birthed something terrible and magnificent.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 flex justify-center reveal">
+                 <!-- 
+                    HTML COMMENT FOR IMAGE GENERATION:
+                    File: images/meme3.png
+                    Concept: A vintage alchemical diagram or occult manuscript page. Instead of esoteric symbols, 
+                    it illustrates the transmutation process of turning "Jeet energy" (represented by a crying meme face) 
+                    and SOL into "Chad Energy" (represented by a muscular statue of Nietzsche holding a green candle). 
+                    Include fake Latin text like "Ego sum non canis" (I am not a dog).
+                -->
+                <img src="images/meme3.png" alt="Alchemical Transmutation" class="max-w-full md:max-w-2xl border-4 border-parchment-300 p-2 bg-parchment-800 mix-blend-screen" onerror="this.src='https://placehold.co/600x400/3a3324/f9f6f0?text=IMAGE+MISSING:+MEME+3\n(ALCHEMY+DIAGRAM)'">
+            </div>
+        </div>
+    </section>
+
+    <section id="chart" class="py-20 md:py-32 px-4 md:px-8 border-b-8 border-parchment-900">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-8 border-b-4 border-parchment-900 pb-4 reveal">
+                <div>
+                    <h2 class="font-serif text-4xl md:text-6xl font-black uppercase">The Pulse of Truth</h2>
+                    <p class="text-xl font-bold mt-2">Observe the Will manifesting in real-time.</p>
+                </div>
+                <div class="mt-4 md:mt-0 bg-parchment-900 text-parchment-100 px-4 py-2 font-bold animate-pulse">
+                    LIVE DATA FEED
+                </div>
+            </div>
+
+            <div class="relative p-2 md:p-6 border-8 border-parchment-900 bg-white shadow-brutal reveal transform rotate-1">
+                <div class="absolute -top-4 -left-4 bg-blood text-white font-bold px-4 py-1 border-2 border-parchment-900 shadow-brutal z-10 transform -rotate-6">
+                    DEXSCREENER
+                </div>
+                <div class="w-full h-[500px] md:h-[700px] border-4 border-parchment-900 overflow-hidden bg-parchment-800">
+                    <iframe 
+                        id="dextools-widget"
+                        title="DEXTools Trading Chart"
+                        width="100%"
+                        height="100%"
+                        src="https://dexscreener.com/solana/ELSJYCuLp5j9sbxgNhRAtb6xQShfYky15XKuVcrRpump?embed=1&theme=dark"
+                        frameborder="0"
+                        allow="clipboard-write"
+                        class="w-full h-full filter contrast-125"
+                    ></iframe>
+                </div>
+                <p class="text-center mt-4 font-mono text-sm uppercase font-bold text-parchment-900">
+                    "Every great movement must experience three stages: ridicule, discussion, adoption." - (Probably Nietzsche)
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-parchment-900 text-parchment-300 text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <h2 class="font-serif text-3xl md:text-5xl font-black text-white mb-6 tracking-widest uppercase">$NIETZSCHE</h2>
+            
+            <div class="flex justify-center mb-8">
+                <a href="https://twitter.com/" target="_blank" class="w-16 h-16 bg-white text-parchment-900 flex items-center justify-center rounded-none border-4 border-parchment-300 text-3xl hover:bg-blood hover:text-white hover:border-blood transition-colors shadow-[4px_4px_0px_rgba(232,218,187,0.5)] transform hover:-translate-y-1">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+            </div>
+
+            <div class="border-t border-parchment-800 pt-8 mt-8 text-sm opacity-60">
+                <p class="mb-2">This token is a philosophical experiment and a satire of cryptocurrency markets.</p>
+                <p>Not financial advice. You are responsible for your own choices in the eternal recurrence.</p>
+                <p class="mt-4 font-serif text-white opacity-100 text-lg">Amor Fati.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Copy to Clipboard Logic
+        function copyCA() {
+            const caText = document.getElementById('ca-text').innerText;
+            const tempInput = document.createElement("input");
+            tempInput.value = caText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                // Fallback for iFrame restrictions
+                document.execCommand("copy");
+                
+                const msg = document.getElementById('copy-msg');
+                msg.classList.remove('opacity-0');
+                msg.classList.add('opacity-100');
+                
+                // Add a shake effect to the container
+                const container = msg.parentElement;
+                container.classList.add('hover-shake');
+                
+                setTimeout(() => {
+                    msg.classList.remove('opacity-100');
+                    msg.classList.add('opacity-0');
+                    container.classList.remove('hover-shake');
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy', err);
+            }
+            
+            document.body.removeChild(tempInput);
+        }
+
+        // Scroll Reveal Animation (Intersection Observer)
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: stop observing once revealed
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
+            });
+
+            // Simple Parallax Effect
+            const parallaxElements = document.querySelectorAll('.parallax');
+            
+            window.addEventListener('scroll', () => {
+                let scrolled = window.scrollY;
+                parallaxElements.forEach(el => {
+                    let speed = el.getAttribute('data-speed');
+                    // Calculate translation
+                    let yPos = -(scrolled * speed);
+                    el.style.transform = `translateY(${yPos}px)`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

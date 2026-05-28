@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$NIETZSCHE | The Will to Power</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #F4E4BC;
+            --charcoal: #2D2926;
+            --ink: #4A453A;
+        }
+
+        body {
+            background-color: var(--paper);
+            color: var(--charcoal);
+            font-family: 'Playfair Display', serif;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" result="noise"/><feColorMatrix in="noise" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/></filter><rect width="100" height="100" filter="url(%23noise)"/></svg>');
+        }
+
+        .typewriter {
+            font-family: 'Courier Prime', monospace;
+        }
+
+        .brutal-border {
+            border: 4px solid var(--charcoal);
+            box-shadow: 8px 8px 0px var(--charcoal);
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .glitch-hover:hover {
+            animation: glitch 0.2s infinite;
+        }
+
+        .paper-texture {
+            background: linear-gradient(rgba(244, 228, 188, 0.9), rgba(244, 228, 188, 0.9)), 
+                        url('https://www.transparenttextures.com/patterns/old-paper.png');
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+    <header class="max-w-4xl mx-auto text-center mb-16">
+        <div class="mb-8 flex justify-center">
+            <img src="images/pfp.png" alt="Nietzsche PFP" class="w-48 h-48 brutal-border object-cover glitch-hover" onerror="this.src='https://placehold.co/400x400/2d2926/f4e4bc?text=Nietzsche+Portrait'">
+            <!-- CONCEPT: An oil painting of Friedrich Nietzsche, but he's wearing reflective Solana-branded aviators, holding a crumpled chart instead of a book, looking disdainfully at a cartoon dog meme. -->
+        </div>
+        <h1 class="text-6xl md:text-9xl font-bold uppercase tracking-tighter mb-4 glitch-hover">$NIETZSCHE</h1>
+        <p class="text-xl md:text-3xl italic typewriter mb-8">"God is dead, and the memecoins killed him. Now, we ascend."</p>
+        
+        <a href="https://pump.fun" target="_blank" class="inline-block bg-neutral-900 text-yellow-100 px-8 py-4 text-2xl font-bold hover:bg-neutral-700 transition brutal-border">
+            BUY $NIETZSCHE
+        </a>
+    </header>
+
+    <section class="max-w-2xl mx-auto mb-16 p-6 bg-yellow-100/50 brutal-border text-center">
+        <h2 class="text-sm uppercase tracking-widest mb-2">The Divine Text (Contract)</h2>
+        <div id="ca-container" class="cursor-pointer group" onclick="copyCA()">
+            <code id="ca-text" class="text-lg md:text-2xl font-mono break-all group-hover:underline">ELSJYCuLp5j9sbxgNhRAtb6xQShfYky15XKuVcrRpump</code>
+            <p class="text-xs mt-2 italic">(Click to copy)</p>
+        </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 mb-16">
+        <div class="brutal-border p-8 bg-white">
+            <h2 class="text-4xl font-bold mb-6">THE DEATH OF THE ZOO</h2>
+            <p class="mb-4 leading-relaxed">
+                The Solana trenches have descended into a farce. Every dog, cat, and pigeon with a ticker is masquerading as a revolution. You have become "The Last Man"—comfortable, small-minded, trading for pennies while the herd laughs at you.
+            </p>
+            <p class="leading-relaxed">
+                $NIETZSCHE is not a pet. It is the hammer. We are here to dismantle the meta of derivative animals and force the market to face the abyss. Are you a jeet, or are you the Overman?
+            </p>
+        </div>
+        <div class="flex items-center justify-center">
+            <img src="images/meme1.png" alt="Nietzsche destroying a zoo" class="w-full h-auto brutal-border" onerror="this.src='https://placehold.co/400x300/2d2926/f4e4bc?text=Zoo+Collapse'">
+            <!-- CONCEPT: A chaotic ink-drawing style image showing a group of cartoon dog coins scurrying away in fear from a giant, imposing philosopher statue that is crushing a "Zoo" sign with a hammer. -->
+        </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto mb-16">
+        <h2 class="text-5xl font-bold mb-12 text-center underline decoration-double">THE WILL TO POWER</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="brutal-border p-6 hover:bg-neutral-900 hover:text-white transition cursor-pointer">
+                <h3 class="text-2xl font-bold mb-2">SUPPLY</h3>
+                <p>1,000,000,000 (ETERNAL)</p>
+            </div>
+            <div class="brutal-border p-6 hover:bg-neutral-900 hover:text-white transition cursor-pointer">
+                <h3 class="text-2xl font-bold mb-2">MINT AUTHORITY</h3>
+                <p>REVOKED (The Master cannot be diluted)</p>
+            </div>
+            <div class="brutal-border p-6 hover:bg-neutral-900 hover:text-white transition cursor-pointer">
+                <h3 class="text-2xl font-bold mb-2">LP STATUS</h3>
+                <p>BURNT (The bridge to the zoo is destroyed)</p>
+            </div>
+            <div class="brutal-border p-6 hover:bg-neutral-900 hover:text-white transition cursor-pointer">
+                <h3 class="text-2xl font-bold mb-2">THE ABYSS TAX</h3>
+                <p>1% (To fund the expansion of the Overman)</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto mb-16 bg-neutral-900 text-yellow-100 p-8 brutal-border">
+        <h2 class="text-4xl font-bold mb-8 text-center text-white">THE STEPS OF CONQUEST</h2>
+        <ol class="space-y-6">
+            <li class="flex items-start">
+                <span class="text-3xl font-bold mr-4">01.</span>
+                <p class="text-xl">Arm yourself with a Phantom Wallet. The armor of the modern age.</p>
+            </li>
+            <li class="flex items-start">
+                <span class="text-3xl font-bold mr-4">02.</span>
+                <p class="text-xl">Acquire SOL from the central exchanges—the resources of the merchant class.</p>
+            </li>
+            <li class="flex items-start">
+                <span class="text-3xl font-bold mr-4">03.</span>
+                <p class="text-xl">Enter the arena at Pump.fun. Do not look back at the zoo.</p>
+            </li>
+            <li class="flex items-start">
+                <span class="text-3xl font-bold mr-4">04.</span>
+                <p class="text-xl">Swap into $NIETZSCHE and embrace your destiny.</p>
+            </li>
+        </ol>
+    </section>
+
+    <section class="max-w-4xl mx-auto mb-16">
+        <h2 class="text-2xl font-bold mb-4 text-center">WATCH THE ABYSS</h2>
+        <div class="brutal-border overflow-hidden">
+            <iframe src="https://dexscreener.com/solana/ELSJYCuLp5j9sbxgNhRAtb6xQShfYky15XKuVcrRpump?embed=1&theme=dark" 
+                    width="100%" 
+                    height="500" 
+                    frameborder="0" 
+                    class="w-full">
+            </iframe>
+        </div>
+    </section>
+
+    <footer class="text-center p-8">
+        <a href="https://x.com" class="text-xl underline hover:text-red-800 font-bold">X (TWITTER) - THE MOUTHPIECE</a>
+        <p class="mt-4 italic text-sm text-neutral-600">Disclaimer: $NIETZSCHE is a social experiment. Philosophy is not financial advice. Beware the herd.</p>
+    </footer>
+
+    <script>
+        function copyCA() {
+            const ca = document.getElementById('ca-text').innerText;
+            const el = document.createElement('textarea');
+            el.value = ca;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            
+            // Visual feedback
+            const container = document.getElementById('ca-container');
+            const originalText = container.innerHTML;
+            container.innerHTML = '<p class="text-green-800 font-bold">COPIED TO THE VOID</p>';
+            setTimeout(() => {
+                container.innerHTML = originalText;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
